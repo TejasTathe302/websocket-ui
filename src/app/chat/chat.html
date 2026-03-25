@@ -1,0 +1,32 @@
+<section class="chat-container">
+    <!-- Header -->
+     <h3>Your Number:  {{ yourNumber }}</h3>
+    <header class="chat-header">
+        <div class="avatar">{{ selectedMobile ? selectedMobile.toString().slice(-2) : '--' }}</div>
+        <div class="info">
+            <div class="name">{{ selectedMobile }}</div>
+            <div class="status">Online</div>
+        </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="chat-body">
+        <ng-container *ngIf="data && data.length">
+            <div *ngFor="let msg of data" [ngClass]="{
+                'message-row': true,
+                'sent': msg.from == yourNumber,
+                'received': msg.from != yourNumber
+            }">
+                <div class="message">{{ msg.message }}</div>
+            </div>
+        </ng-container>
+        <div *ngIf="!data || !data.length" class="no-messages">
+            No messages yet. Start the conversation!
+        </div>
+    </div>
+    <!-- Input -->
+    <footer class="chat-footer">
+        <input [(ngModel)]="newMessage" type="text" placeholder="Type a message..." (keyup.enter)="sendMessage()" />
+        <button (click)="sendMessage()">Send</button>
+    </footer>
+</section>

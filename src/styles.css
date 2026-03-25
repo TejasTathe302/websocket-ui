@@ -1,1 +1,137 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #2563eb;
+  --bg: #f3f4f6;
+  --white: #fff;
+  --text: #111827;
+  --muted: #6b7280;
+  --bubble-sent: #2563eb;
+  --bubble-received: #e5e7eb;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+  max-width: 600px;
+  margin: 2rem auto;
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto;
+}
+
+/* Header */
+.chat-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: var(--primary);
+  color: white;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: white;
+  color: var(--primary);
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.75rem;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.status {
+  font-size: 0.8rem;
+  color: #dbeafe;
+}
+
+/* Chat Body */
+.chat-body {
+  flex: 1;
+  background: var(--bg);
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 0.25rem;
+}
+
+.message {
+  padding: 0.6rem 1rem;
+  border-radius: 1.2rem;
+  max-width: 70%;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+}
+
+.sent {
+  justify-content: flex-end;
+}
+
+.sent .message {
+  background: var(--bubble-sent);
+  color: white;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.received {
+  justify-content: flex-start;
+}
+
+.received .message {
+  background: var(--bubble-received);
+  color: var(--text);
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* Footer */
+.chat-footer {
+  display: flex;
+  border-top: 1px solid #e5e7eb;
+  padding: 0.75rem;
+  background: var(--white);
+  gap: 0.5rem;
+}
+
+.chat-footer input {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+.chat-footer input:focus {
+  border-color: var(--primary);
+}
+
+.chat-footer button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.chat-footer button:hover {
+  background: #1e3a8a;
+}
+
+

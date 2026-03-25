@@ -1,0 +1,44 @@
+<section class="reg-wrap" aria-labelledby="reg-title">
+  <h1 id="reg-title" class="title">Sign in with your mobile</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form">
+    <label class="label" for="mobile">
+      Mobile number
+      <span class="hint">We'll only use this to identify your account</span>
+    </label>
+
+    <div class="input-row">
+      <input
+        id="mobile"
+        formControlName="mobile"
+        inputmode="numeric"
+        autocomplete="tel"
+        placeholder="9876543210"
+        maxlength="15"
+        aria-describedby="mobile-help"
+        class="mobile-input"
+      />
+    </div>
+
+    <div id="mobile-help" class="error" *ngIf="mobileControl.touched && mobileControl.invalid">
+      <span *ngIf="mobileControl.errors?.['required']">Mobile number is required.</span>
+      <span *ngIf="mobileControl.errors?.['pattern']">
+        Enter digits only (7-15 digits).
+      </span>
+    </div>
+
+    <button
+      type="submit"
+      class="submit-btn"
+      [disabled]="form.invalid || gettingReady"
+      aria-disabled="{{ form.invalid || gettingReady }}"
+    >
+      <span *ngIf="!gettingReady">Continue</span>
+      <span *ngIf="gettingReady" class="spinner" aria-hidden="true"></span>
+    </button>
+
+    <p class="small">
+      By continuing, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.
+    </p>
+  </form>
+</section>
